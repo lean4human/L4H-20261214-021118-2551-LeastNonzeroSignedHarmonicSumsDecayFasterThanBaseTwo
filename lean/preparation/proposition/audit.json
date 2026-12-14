@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "c 等于零或为负时均不可作见证。任意小而严格为正的 c 均在源问允许的候选域内。",
+      "clause": "fixed-base",
+      "conclusion": "若能用同一个 c 令缩放序列趋于零，肯定方向成立。否定方向须排除每一个正 c 的极限性质。",
+      "definitions": "常数的类型是实数，指数底数为实数二加 c，所以求的是某个严格大于二的固定实底数。",
+      "dependencies": "实数序和自然数幂表达底数条件。由底数大于二可得每个长度上的缩放因子严格为正。",
+      "hypotheses": "零小于 c 是存在见证必须满足的严格条件，源句中的 independent of n 由量词次序保证。",
+      "nonvacuity": "实数正区间有候选，例如一，但还必须满足整个尾段条件，单有正性无法证明目标。",
+      "quantifiers": "存在量词在任意正误差、阈值、长度和系数选择之外，因此同一个 c 必须为所有这些内层选择服务。",
+      "scope_and_credit": "固定底数严格大于二来自原书 It seems quite likely 段。上一问的 c 是二的负幂前的乘法常数，作用不同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=N 包含在内，n=0 排除。任意阈值可增大到至少一而不改变趋于零的性质。",
+      "clause": "positive-length",
+      "conclusion": "目标对尾段内的每一个长度都有约束。若仅有任意大的个别长度成功，仍不足以得到所写的极限。",
+      "definitions": "N 表示包含端点的尾段起点。自然数趋于无穷的判据正是某个阈值之后的所有长度满足误差界。",
+      "dependencies": "自然数序的尾段定义把极限转成量词。阈值正性也为有限集合中只取第一项的见证提供索引。",
+      "hypotheses": "要求 1≤N，故 n≥N 时自动有 n≥1，每一项都属于自然语言中已定义最小值的域。",
+      "nonvacuity": "每个允许的阈值有无限多个长度，而且 n=N 就已进入条件，不能靠选阈值把全称条件变成空域。",
+      "quantifiers": "任意正误差确定后可选自然数阈值 N。随后每一个满足 n≥N 的自然数长度都需要见证。",
+      "scope_and_credit": "原书此式研究 n 趋于无穷。其上方 c/2^n 的独立问题才要求对全部正长度使用一个数值界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许某些坐标取零以舍去对应分母。全零向量满足系数范围，但其和为零，无法通过后续正性条件。",
+      "clause": "coefficients",
+      "conclusion": "这组合法系数形成指定的带符号和，并同时承担后续的严格正性与缩放误差界。",
+      "definitions": "Fin n → ℤ 给出恰有 n 个整数坐标，逐坐标的三个等式使可选值恰为负一、零和一。",
+      "dependencies": "整数避免任何额外系数。求和前的整数到实数强制转换保留三个整数值及对应正负号。",
+      "hypotheses": "为某个长度找到的向量只需适用于该长度及当前误差。原文未要求不同长度共享同一个无限系数序列。",
+      "nonvacuity": "任一正长度上把第一坐标设为一，其余设为零就得到合法向量和正绝对值一。",
+      "quantifiers": "每个受约束长度 n 内单独存在一组系数 δ，而这组有限向量的每一坐标都要满足三值限制。",
+      "scope_and_credit": "原书上一式写 δ_k=0,±1。Worley 论文所讨论的仅取正负一的系数条件只覆盖受限族。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n=1，唯一索引的分母为一。当 k.val=n−1，最后一项的分母恰为 n。",
+      "clause": "signed-sum",
+      "conclusion": "有限和 s 与题面 S_n(δ) 逐项相等，因此后续的绝对值正性和误差比较作用在同一个量上。",
+      "definitions": "k.val 依次取零到 n−1，实数分母 k.val 加一给出一到 n。分子是对应整数系数的实数像。",
+      "dependencies": "Mathlib 的 Finset.univ.sum 枚举有限域，整数和自然数的实数嵌入保持这些有理项的精确值。",
+      "hypotheses": "每个索引有 k.val<n，分母因此严格为正。允许的负系数和零系数分别保留负项和消去对应项。",
+      "nonvacuity": "取只有末坐标为一的合法向量时 s=1/n，验证末端项保留且分母没有漏移一位。",
+      "quantifiers": "给定长度和完整系数向量后，求和遍历 Fin n 的所有索引，每个索引贡献一项。",
+      "scope_and_credit": "原书的极限陈列式与上一式都从 k=1 求和，采用该范围即落实源式并排除引入行的零分母。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "全零系数和存在抵消的非零系数向量都被排除。相同非零绝对值的多个实现不影响最小值。",
+      "clause": "positive-minimum",
+      "conclusion": "已知最小值达标可选取实现它的 δ。已知任一正见证达标，则最小值不超过该值，乘正因子后仍达标。",
+      "definitions": "目标用严格正的绝对值见证与同段误差上界来表达最小值，无需另设取最小值的 Lean 定义。",
+      "dependencies": "等价性需要有限集合中最小值可达到，以及 (2+c)^n 始终为正，二者由系数域和 c>0 给出。",
+      "hypotheses": "正长度保证至少一个合法向量给出正值。所有合法向量的数量有限，故最小正绝对值存在且能取到。",
+      "nonvacuity": "只取第一项得到一，说明排零后仍有成员。便于构造的值一仅证明集合非空，未提供任意小误差。",
+      "quantifiers": "最小值在每个正长度上分别形成，比较域包含该长度所有合法向量所得的正绝对值。",
+      "scope_and_credit": "原书上一式明确取绝对值并排除零。Van Doorn 的最小互异子集和间距刻画同一量，其上界仍弱于本目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "缩放值等于 ε 没有通过该误差的严格界。有限多个失败长度、仅一个底数失败或仅有某子序列趋零都不足以否证或证明完整命题。",
+      "clause": "scaled-limit",
+      "conclusion": "证明 P 给出一个有效的固定底数。证明 ¬P 则对每个正 c 给出正误差，使任意大的某些长度上所有合法非零和的缩放绝对值至少等于该误差。",
+      "definitions": "缩放量为正因子 (2+c)^n 乘以最小正绝对值。由于缩放量非负，它到零的距离就是自身。",
+      "dependencies": "对自然数的实序列采用 ε–N 判据，并由正缩放与可达到的最小值在极限条件和见证条件间双向推导。",
+      "hypotheses": "误差严格为正、阈值至少为一、见证系数逐坐标合法且和非零，完整对应有限最小值的定义和趋零判据。",
+      "nonvacuity": "每个尾段长度都有可选的正值，但量词要求在任意给定误差下整个尾段均达标，正值存在不能替代这一衰减要求。",
+      "quantifiers": "固定 c 后对每个正 ε 选 N，对所有 n≥N 分别选 δ。否定要求每个正 c 有一个正 ε，且任意阈值后存在一个不达标的长度。",
+      "scope_and_credit": "忠实覆盖 1980 年书中底数大于二的极限。Bettin 等人的定理 1、Van Doorn 的较弱上界及 Formal Conjectures 的相邻声明均未给出这一极限的任一方向。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab23405dd7b30ed470dc3b3e6f7345b17340934f7be209c841795a963a506a57",
+  "repository": "lean4human/L4H-20261214-021118-2551-LeastNonzeroSignedHarmonicSumsDecayFasterThanBaseTwo",
+  "reviewer_operation": "site-review--PigzGhgknjusyHcCcVScLevDHiOCzh2j4cbMdOVRPg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "UC San Diego 扫描件首页署名 P. Erdős 与 R. L. Graham，Graham 的 UC San Diego 书目把同一扫描列为 1980 年 Monographies de L’Enseignement Mathématique 第 28 卷。印刷第 42 页即 PDF 第 38 页，书中第 4 节 Unit Fractions 的 It seems quite likely 段给出独立于 n 的 c>0 和乘上 (2+c)^n 后趋于零的猜想。第一行介绍式的 k=0 会出现零分母，随后各陈列式明确从 k=1 起。极限式略去绝对值和排零记号，紧邻上一式写出绝对值并明说 where the value 0 is not allowed。若按有号和的裸最小值理解，全取负一就给出 −H_n，缩放后趋于负无穷，且与上文研究的最小非零大小失去联系。双语稿据上文将其定义为最小正绝对值。题名、来源说明和管理归功一致。1980 是可核文献年份，首次提出年份未定。管理记录的 number-theory、monograph、erdos-problems、form=conjecture、targetRegistration.kind=open-question 和原引文 original-conjecture 符合该版与该条范围。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=38\n\n同页还提出对全部正长度的 c/2^n 上界和最终严格的最小公倍数下界。后两者才是固定 Erdős Problems 第 317 题网页的两问。更快衰减若成立，取误差 1 控制尾段，再增大乘法常数覆盖有限前段即可得第一问。仅有二底数上界无法推出底数大于二的极限。第 317 题两问的目录状态和形式化标志只覆盖所列两问。https://www.erdosproblems.com/317\n\n同修订两条背景引文定位准确。第 2723 条发言用子集和集合 Q_n 的最小间距。正负系数对应两个子集的指示函数之差，零系数可舍项，所以任意非零绝对值来自两个互异子集和，反向也成立。按大小排列互异子集和，间距求和不超过 H_n，故 m_n ≤ H_n/(|Q_n|−1)。Bettin、Grenié、Molteni、Sanna 的 arXiv:2509.10030v1（2025 年 9 月 12 日）式 (1) 定义的是同一集合，定理 1 给出计数下界。Van Doorn 2026 年 1 月 4 日的发言与第 317 题注释据相关计数估计给出形如 exp(−o(n)) 的较弱间距上界，其中报告的指数绝对值除以 n 趋于零。随机间距推测未给出真实的间距下界。两条引文只作背景，已核资料没有本条的完整解答。https://www.erdosproblems.com/forum/thread/317#post-2723 https://arxiv.org/html/2509.10030v1#Thmtheorem1\n\n固定 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 317.lean 带 Apache-2.0 文件头，Git blob 与清单的 ec15f2540c06fa6eff696fbb26e178d725548843 一致。erdos_317 和 erdos_317.variants.claim2 是带 sorry 的另两问。claim2_inequality 证明非严格下界，erdos_317.variants.counterexample 只给长度四的等号例子。它们未提供本极限的证明或否证。没有可归作 prior-solution 或 written-proof 的本条完整解答。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/317.lean\n\n冻结修订 3 的原稿和 Target.lean 与保存的 Git blob 正文逐字一致，管理详情的命题和引文对应同一修订，已核对实际目标 SHA-256。指定 KaTeX 0.19.1 严格渲染英文题面 3 式、英文假设 6 式、中文题面 3 式、中文假设 6 式。按字段比较渲染结果的多重集一致，英语和中文在题面中先提常数还是先提 n 只影响语序。此次为来源审核支持意见。目标准入仍需同一后续受管候选的正式题仓 CI 和匹配的准入与演绎产物。证明或否证状态另由固定目标上相应证明提交的正式 CI 回执产生。",
+  "source_digest": "bbd06e2dfddaf6466b03bd273e9c0edb886dda4bd7174f5b000eacc069d71a87",
+  "target_id": "proposition"
+}

@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "988a882ae8eb80ab9ad54f7083bdd6d0693c8b575d0954a56efacd486314aa47",
-      "source": {
-        "revision": "e10bbf1d44cd20871bf8f76a06a32f16c727cfcb",
-        "path": "README.md",
-        "sha256": "bbd06e2dfddaf6466b03bd273e9c0edb886dda4bd7174f5b000eacc069d71a87",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "p. 42, the sentence beginning It seems quite likely and the ensuing limit display in the 1980 monograph, PDF page 38 in the UC San Diego scan.",
-        "prior_credit": "Erdős and Graham proposed this strengthening. Van Doorn’s subset-sum gap estimate and the counting theorem of Bettin, Grenié, Molteni, and Sanna give weaker bounds."
-      },
       "reading": {
         "en": {
           "statement": "Is there a constant $c>0$, independent of $n$, such that $\\lim_{n\\to\\infty}(2+c)^n m_n=0$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于最小非零带符号调和和的更快指数衰减猜想",
           "value": "该猜想追问最小非零绝对值乘上底数严格大于二的指数因子后是否仍趋于零。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N 至少为 1，所以空长度从未进入最终全称条件。全零向量和发生抵消的非零向量都被 0 < |s| 排除。长度一的最小正绝对值为 1，任何有限前段都可由增大 N 略去。",
+        "correspondence": {
+          "conclusion": "目标 P 断言存在固定底数大于二，使所有充分大长度的缩放最小值低于任意给定正误差。否定 P 要求对每个候选底数都有一个正误差和任意大的不达标长度。",
+          "correspondence": "有限集合逐个正长度取到最小值，正的缩放因子保持顺序。用达到最小值的系数从极限构造见证，用最小值不超过见证的绝对值从 Lean 目标推出极限。",
+          "definitions": "按同页上一式取最小正绝对值。每个正长度上独立选取负一、零或一的系数，由这些系数乘以对应倒数并求和。Lean 用有限见证表达达到给定正误差。",
+          "hypotheses": "正实数 c 在误差与长度之前选择。误差取任意正实数，阈值可随误差变化，阈值后的每个长度可以独立选择系数。",
+          "reviewer": "site-review--PigzGhgknjusyHcCcVScLevDHiOCzh2j4cbMdOVRPg",
+          "scope": "只录书中更强的极限猜想。该猜想蕴含同页对所有正长度的二底数上界，证明时可扩大常数以覆盖有限前段。Erdős Problems 第 317 题的存档录了该上界问题及最终严格最小公倍数下界问题。",
+          "source_statement": "审核 Erdős 与 Graham 的 1980 年专著《Old and New Problems and Results in Combinatorial Number Theory》第 4 节印刷第 42 页、UC San Diego 扫描 PDF 第 38 页，从 It seems quite likely 起的句子及随后的极限式。"
+        },
+        "dependencies": "语义核读使用原书扫描件、同一冻结修订的双语原稿与 Lean 文件。Lean 表达式只导入 Mathlib。题仓正式 CI 和对应回执负责站内演绎准入与后续证明验收。",
+        "domains": "c、误差和缩放和取实数，长度与阈值取自然数，系数取满足三值限制的整数。零基 Fin n 的 k.val 加一恰好枚举分母 1 到 n，倒数和由实数中的有理运算精确表示。",
+        "evidence": {
+          "audit_sha256": "7b6f78db02db14d038d8ea6848b722010bdf539184b775e06522004e2c6336b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab23405dd7b30ed470dc3b3e6f7345b17340934f7be209c841795a963a506a57"
+        },
+        "nonvacuity": "每个正长度都能只取第一项得到 1，正绝对值集合非空且最多有 3^n 个元素。真正的限制是任意小的误差必须在全尾段由相应系数达到。",
+        "preparer": "site-publication-e10bbf1d44cd20871bf8f76a06a32f16c727cfcb",
+        "reviewer": "site-review--PigzGhgknjusyHcCcVScLevDHiOCzh2j4cbMdOVRPg",
+        "source_sha256": "bbd06e2dfddaf6466b03bd273e9c0edb886dda4bd7174f5b000eacc069d71a87",
+        "target_digest": "988a882ae8eb80ab9ad54f7083bdd6d0693c8b575d0954a56efacd486314aa47"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "p. 42, the sentence beginning It seems quite likely and the ensuing limit display in the 1980 monograph, PDF page 38 in the UC San Diego scan.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham proposed this strengthening. Van Doorn’s subset-sum gap estimate and the counting theorem of Bettin, Grenié, Molteni, and Sanna give weaker bounds.",
+        "revision": "e10bbf1d44cd20871bf8f76a06a32f16c727cfcb",
+        "sha256": "bbd06e2dfddaf6466b03bd273e9c0edb886dda4bd7174f5b000eacc069d71a87"
+      },
+      "state": "ready",
+      "target_digest": "988a882ae8eb80ab9ad54f7083bdd6d0693c8b575d0954a56efacd486314aa47"
     }
   }
 }

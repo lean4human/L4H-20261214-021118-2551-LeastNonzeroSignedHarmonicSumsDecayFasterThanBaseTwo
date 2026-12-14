@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-021118-2551-LeastNonzeroSignedHarmonicSumsDecayFasterThanBaseTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "988a882ae8eb80ab9ad54f7083bdd6d0693c8b575d0954a56efacd486314aa47",
+      "source": {
+        "revision": "331ac77d05750c6a18bdf3d1f1310c9bca75fdd0",
+        "path": "README.md",
+        "sha256": "c631e4674d0e174993b0aa1e1bbcb05f0ab170664212ba552e4cc7bad11acfb8",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "p. 42, the sentence beginning It seems quite likely and the ensuing limit display in the 1980 monograph, PDF page 38 in the UC San Diego scan.",
+        "prior_credit": "Erdős and Graham proposed this strengthening. Van Doorn’s subset-sum gap estimate and the counting theorem of Bettin, Grenié, Molteni, and Sanna give weaker bounds."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a constant $c>0$, independent of $n$, such that $\\lim_{n\\to\\infty}(2+c)^n m_n=0$?",
+          "title": "Erdős and Graham’s faster exponential decay conjecture for signed harmonic sums",
+          "value": "The conjecture asks whether the least nonzero magnitude tends to zero even after multiplication by an exponential whose base exceeds two."
+        },
+        "zh": {
+          "statement": "是否存在与 $n$ 无关的常数 $c>0$，使得 $\\lim_{n\\to\\infty}(2+c)^n m_n=0$？",
+          "title": "埃尔德什与格雷厄姆关于最小非零带符号调和和的更快指数衰减猜想",
+          "value": "该猜想追问最小非零绝对值乘上底数严格大于二的指数因子后是否仍趋于零。"
+        }
+      }
+    }
+  }
 }
